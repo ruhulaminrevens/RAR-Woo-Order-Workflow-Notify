@@ -249,7 +249,19 @@ final class RAR_WOW_Documents {
             return false;
         }
 
+        if ( 'label' === $type && self::courier_prints_labels() ) {
+            return false;
+        }
+
         return 'yes' === self::setting( $types[ $type ]['setting'] );
+    }
+
+    /**
+     * RAR Woo Smart Courier prints the parcel label with the live COD amount and
+     * tracking, so this plugin's label steps aside while it is active.
+     */
+    public static function courier_prints_labels() {
+        return (bool) apply_filters( 'rar_wow_courier_prints_labels', class_exists( 'RWSC_Print' ) );
     }
 
     /**

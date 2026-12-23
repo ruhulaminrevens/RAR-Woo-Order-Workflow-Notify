@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-23
+
+- **Fixed:** tracking numbers saved by RAR Woo Smart Courier (`_rwsc_tracking`) were not read, so SteadFast, Paperfly and Sundarban parcels had no tracking number in the status panel, emails and documents.
+- **Changed:** on View Order and Order Tracking the Order Status panel now also shows parcel status, estimated arrival and the courier's tracking link, and replaces Smart Courier's Delivery card (needs Smart Courier 3.2.2). The thank-you page keeps the card.
+- **Changed:** this plugin's Delivery Label is off while RAR Woo Smart Courier is active, because Smart Courier prints the label with the live COD amount. Filter `rar_wow_courier_prints_labels` turns it back on.
+
 ## 2.0.0 — 2026-09-25 — Documents Center
 
 Replaces **PDF Invoices & Packing Slips for WooCommerce**.

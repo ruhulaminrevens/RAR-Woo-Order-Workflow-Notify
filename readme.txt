@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 WC tested up to: 11.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 
 Order workflow, bilingual notifications, order tracking and PDF invoices / packing slips / delivery labels with correct Bangla rendering.
@@ -59,6 +59,9 @@ Workflow highlights:
 6. Replacing "PDF Invoices & Packing Slips": Order Workflow → Tools → Import settings → Import invoice numbers → Preview → deactivate the old plugin.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Tracking numbers from Smart Courier now appear for every courier. Courier details show once on View Order, and parcel labels come from Smart Courier while it is active.
 
 = 2.0.0 =
 Documents Center: PDF invoices, packing slips and delivery labels with Bangla support, invoice register, email attachments and migration from PDF Invoices & Packing Slips. Back up before updating, then use Order Workflow → Tools to migrate and deactivate the old PDF plugin.

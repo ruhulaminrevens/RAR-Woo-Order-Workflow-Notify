@@ -33,6 +33,7 @@ final class RAR_WOW_Plugin {
 
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
         add_action( 'woocommerce_view_order', array( $this, 'render_customer_order_experience' ), 30 );
+        add_filter( 'rwsc_show_order_card', array( $this, 'maybe_replace_courier_card' ), 10, 2 );
 
         add_action( 'admin_menu', array( $this, 'add_settings_page' ), 90 );
         add_action( 'admin_init', array( $this, 'register_settings' ) );
@@ -1229,6 +1230,51 @@ final class RAR_WOW_Plugin {
         );
     }
 
+    /**
+     * Smart Courier's "Delivery" card repeats the courier and tracking shown in the
+     * Order Status panel. Hide the card only where the panel is really printed
+     * (View Order, Order Tracking); the thank-you page keeps it.
+     */
+    public function maybe_replace_courier_card( $show, $order ) {
+        if ( ! $show || ! $order instanceof WC_Order || ! doing_action( 'woocommerce_view_order' ) ) {
+            return $show;
+        }
+
+        $settings = $this->settings();
+
+        return ! ( 'yes' === $settings['customer_status_panel'] && $this->customer_can_view_order_panel( $order ) );
+    }
+
+    /**
+     * Parcel details from RAR Woo Smart Courier, when it is active.
+     *
+     * @return array status, arrival, url, courier (empty strings when unknown).
+     */
+    private function parcel_summary( WC_Order $order ) {
+        $out = array( 'status' => '', 'arrival' => '', 'url' => '', 'courier' => '' );
+
+        if ( ! class_exists( 'RWSC_Shipments' ) || ! is_callable( array( 'RWSC_Shipments', 'get' ) ) ) {
+            return $out;
+        }
+
+        $parcel = RWSC_Shipments::get( $order );
+
+        if ( ! is_array( $parcel ) || empty( $parcel['courier'] ) ) {
+            return $out;
+        }
+
+        $status        = isset( $parcel['status'] ) ? $parcel['status'] : '';
+        $out['status'] = 'pending' === $status || empty( $parcel['status_label'] ) ? '' : $parcel['status_label'];
+        $out['url']    = empty( $parcel['tracking_url'] ) ? '' : $parcel['tracking_url'];
+        $out['courier'] = empty( $parcel['courier_name'] ) ? '' : $parcel['courier_name'];
+
+        if ( ! empty( $parcel['edd_label'] ) && ! in_array( $status, array( 'delivered', 'returned' ), true ) ) {
+            $out['arrival'] = $parcel['edd_label'];
+        }
+
+        return $out;
+    }
+
     public function render_customer_order_experience( $order_id ) {
         $settings = $this->settings();
 
@@ -1251,6 +1297,7 @@ final class RAR_WOW_Plugin {
         $courier = $this->courier_label( $order );
         $eta     = $this->courier_eta( $order );
         $tracking= $this->tracking_value( $order );
+        $parcel  = $this->parcel_summary( $order );
         $payment = $this->payment_summary( $order );
         $created = $order->get_date_created();
 
@@ -1355,6 +1402,9 @@ final class RAR_WOW_Plugin {
                     <?php if ( $eta ) : ?>
                         <small><?php echo esc_html( $eta ); ?></small>
                     <?php endif; ?>
+                    <?php if ( $parcel['arrival'] ) : ?>
+                        <small>Estimated arrival: <?php echo esc_html( $parcel['arrival'] ); ?></small>
+                    <?php endif; ?>
                 </div>
 
                 <div class="rar-wow-summary-item">
@@ -1362,6 +1412,12 @@ final class RAR_WOW_Plugin {
                     <strong class="rar-wow-tracking-value">
                         <?php echo esc_html( $tracking ? $tracking : 'Not assigned yet' ); ?>
                     </strong>
+                    <?php if ( $parcel['status'] ) : ?>
+                        <small><?php echo esc_html( $parcel['status'] ); ?></small>
+                    <?php endif; ?>
+                    <?php if ( $parcel['url'] ) : ?>
+                        <a class="rar-wow-track-link" href="<?php echo esc_url( $parcel['url'] ); ?>" target="_blank" rel="noopener noreferrer">Track on <?php echo esc_html( $parcel['courier'] ); ?></a>
+                    <?php endif; ?>
                 </div>
 
                 <div class="rar-wow-summary-item <?php echo esc_attr( $payment['class'] ); ?>">
@@ -2012,6 +2068,7 @@ final class RAR_WOW_Plugin {
         foreach (
             array(
                 '_nabiad_tracking_id',
+                '_rwsc_tracking', // RAR Woo Smart Courier, every courier.
                 '_rwsc_tracking_id',
                 '_tracking_number',
                 '_redx_tracking_id',
