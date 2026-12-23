@@ -74,7 +74,7 @@ final class RAR_WOW_Documents_Admin {
                     'enabled'         => $yes_no + array( 'label' => 'Documents Center', 'desc' => 'Enable invoices, packing slips and delivery labels' ),
                     'invoice_enabled' => $yes_no + array( 'label' => 'Invoice', 'desc' => 'Enable PDF invoices' ),
                     'packing_enabled' => $yes_no + array( 'label' => 'Packing slip', 'desc' => 'Enable PDF packing slips (no prices, pick-list with checkboxes)' ),
-                    'label_enabled'   => $yes_no + array( 'label' => 'Delivery label', 'desc' => 'Enable courier delivery labels with COD amount, barcode and QR' ),
+                    'label_enabled'   => $yes_no + array( 'label' => 'Delivery label', 'desc' => RAR_WOW_Documents::courier_prints_labels() ? 'Off while RAR Woo Smart Courier is active. Print labels from Smart Courier → Shipments.' : 'Enable courier delivery labels with COD amount, barcode and QR' ),
                 ),
                 'Shop identity' => array(
                     'logo_id'      => array( 'type' => 'media', 'label' => 'Shop logo', 'desc' => 'PNG/JPG recommended. Used on invoice and packing slip.' ),

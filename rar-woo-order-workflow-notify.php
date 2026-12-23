@@ -3,7 +3,7 @@
  * Plugin Name: RAR Woo Order Workflow & Notify
  * Plugin URI:  https://github.com/ruhulaminrevens/RAR-Woo-Order-Workflow-Notify
  * Description: Professional WooCommerce order workflow (Processing → Confirmed → Shipped → Completed, Cancelled/Returned recovery), bilingual notifications, customer order tracking, and a built-in Documents Center — PDF invoices, packing slips and courier delivery labels with sequential invoice numbers, Bangla-ready rendering, email attachments, bulk printing, invoice register and authenticity QR verification.
- * Version:     2.0.0
+ * Version:     2.0.1
  * Author:      Ruhul Amin Revens
  * Author URI:  https://github.com/ruhulaminrevens
  * Text Domain: rar-woo-order-workflow-notify
@@ -28,7 +28,7 @@ if ( defined( 'RAR_WOW_VERSION' ) || class_exists( 'RAR_WOW_Plugin', false ) ) {
     return;
 }
 
-define( 'RAR_WOW_VERSION', '2.0.0' );
+define( 'RAR_WOW_VERSION', '2.0.1' );
 define( 'RAR_WOW_DB_VERSION', '2.0.0' );
 define( 'RAR_WOW_FILE', __FILE__ );
 define( 'RAR_WOW_DIR', plugin_dir_path( __FILE__ ) );

@@ -176,6 +176,13 @@
     background:#fff6f5;
 }
 .rar-wow-summary-item.is-alert strong{color:var(--rar-wow-danger)}
+.rar-wow-track-link{
+    display:inline-block;
+    margin-top:6px;
+    font-size:11px;
+    font-weight:700;
+    text-decoration:underline;
+}
 .rar-wow-tracking-value{
     font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
     font-size:11px!important;
